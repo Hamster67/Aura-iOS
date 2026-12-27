@@ -1,54 +1,88 @@
-# Aura: Liquid Glass 🌌
+# MuTool
 
-<p align="center">
-  <a href="#-繁體中文">繁體中文</a> • 
-  <a href="#-english">English</a>
-</p>
+MuTool is a focused iOS app for tuning SpringBoard's app open/close animation
+speed live, enabling blank-area double-tap to lock, and showing seconds in the
+system status bar. It uses the Terminus kernel exploit.
 
----
+## Supported devices
 
-## 🇹🇼 繁體中文
+Animation settings are available only on the exact device/build
+pairs with a verified offset table:
 
-> **「今天，慢慢完成。」**
-> Aura 是一款基於 iOS 原生生態系打造的極簡微習慣追蹤器。徹底捨棄傳統的「勾選打卡」，改以「長按卡片注入液態霓虹能量」的儀式感，將日常習慣轉化為一場療癒的全息視覺饗宴。
+| Device | iOS version | Build |
+| --- | --- | --- |
+| iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
+| iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
+| iPhone 17 Pro (`iPhone18,1`) | 27.2.1 | `24B156` |
+| iPhone 17 Pro Max (`iPhone18,2`) | 27.2 | `24B119` |
 
-### ✨ 核心特性
-*   **極致液態玻璃美學：** 整合 iOS 17+ Metal Shaders (`distortionEffect`)。手指觸碰螢幕時，底層高度毛玻璃化（Blur radius 40+）的畫布會激發具備物理衰減的正弦波纹折射。
-*   **去商務化流體互動：** 結合 `CoreMotion` 陀螺儀數據。手機傾斜時，如微型微管般的習慣圖示內部，發光漸層會滑順地隨重力流動沉澱。
-*   **多 Target 本地優先架構：** 採用 `SwiftData` 作為底層資料庫，並透過 `App Groups`（`group.com.aura.liquidglass`）實現主程式與動態島之間的低延遲數據共享。
-*   **動態島液態蓄力艙：** 支援 `ActivityKit` (Live Activities)。在鎖定畫面展示極薄透光的膠囊進度條；在動態島則以順時針填滿的微型液態進度環與流體展開艙實時互動。
-*   **毀滅式捏碎動效：** 執行刪除時，需透過雙指捏合手勢（Pinch-in），卡片將劇烈抖動並爆裂成數百個半透明折射水珠散落消失。
+## Usage
 
-### 🛠️ 技術棧
-*   **UI 框架：** SwiftUI (iOS 17.0+)
-*   **圖形渲染：** Metal Shading Language (MSL)
-*   **資料持久化：** SwiftData
-*   **硬體感測：** CoreMotion (陀螺儀低通濾波)
-*   **即時擴充：** ActivityKit (Live Activities & Dynamic Island)
+1. Build and install `MuTool.xcodeproj` on a supported device.
+2. Choose the open and close animation speeds (`1.00x` is stock; lower values
+   are slower and smoother, higher values are faster), and/or enable
+   **Enable Double-Tap to Lock** and/or **在狀態欄顯示秒數**.
+3. Tap **Apply to SpringBoard**. All enabled settings are applied together in
+   one RemoteCall session.
 
-### 🚀 CI/CD 自動化導出
-本專案已完全解耦 Code Signing 簽章設定。推送到 GitHub 後，會透過 `.github/workflows/ios-build.yml` 的 macOS 虛擬機自動執行 `xcodebuild clean archive`，並將編譯成功的 `.ipa` 導出為專案 Artifact。
+MuTool resolves KASLR, initializes the kernel read/write primitive, connects
+to its in-process foreground worker, and uses RemoteCall to divide SpringBoard's
+live `SBFluidSwitcherAnimationSettings` response values by the chosen speed. No
+respring is required.
 
----
+With **Enable Double-Tap to Lock** turned on, MuTool also installs a
+transparent catcher behind every Home Screen icon list with a two-tap
+recognizer that invokes SpringBoard's `-_simulateLockButtonPress`. Icons and
+widgets keep their normal taps; only blank wallpaper/empty-area double taps
+reach the catcher. The tweak stays active until SpringBoard resprings or the
+device reboots.
 
-## 🇺🇸 English
+With **在狀態欄顯示秒數** turned on, MuTool appends seconds to the two native
+SpringBoard status-bar NSDateFormatter formats and installs a one-second timer
+targeting `SBStatusBarStateAggregator -_updateTimeItems`. The seconds clock is
+system-wide in the status bar, not a per-app overlay, and stays active until
+SpringBoard resprings or the device reboots. The timer's fire date is aligned
+to the next whole-second boundary so the displayed second changes on the real
+second. The once-per-second status-bar update has a small ongoing battery cost.
 
-> **"Slowly, mindfully, complete your day."**
-> Aura is a minimalistic, native iOS micro-habit tracker. It completely replaces traditional "checkbox checking" with an immersive ritual of "holding to infuse liquid neon energy," turning daily routines into a therapeutic holographic visual experience.
+You can change values and apply again while MuTool remains open. If an apply
+fails, reboot before retrying. A log is written to `Documents/MuTool.log` and
+can be viewed from the Status section of the app.
 
-### ✨ Key Features
-*   **Liquid Glass Aesthetics:** Leverages iOS 17+ Metal Shaders (`distortionEffect`). Tapping any area triggers a damped sinusoidal fluid ripple, causing dynamic lens distortion over a deeply blurred (radius 40+) background canvas.
-*   **Anti-Corporate Fluid Interactions:** Powered by `CoreMotion` gyroscope data. Tilting the device causes the glowing linear gradients inside the continuously rounded icons to flow and settle smoothly according to physical gravity.
-*   **Local-First, Multi-Target Architecture:** Utilizes `SwiftData` for local persistence, bridged via `App Groups` (`group.com.aura.liquidglass`) to unlock ultra-low latency data state synchronization between the Main App and Widget targets.
-*   **Dynamic Island Fluid Capsule:** Supported by `ActivityKit` (Live Activities). Features an ultra-thin glassmorphic lock screen widget and a dynamic island interface that displays a clockwise-filling liquid progress ring.
-*   **Shatter Physics Deletion:** To prevent accidental deletion, habits must be destroyed via a pinch-in gesture. The card shakes violently before exploding into hundreds of semi-transparent refractive droplets that scatter under gravity.
+## Building
 
-### 🛠️ Tech Stack
-*   **UI Framework:** SwiftUI (iOS 17.0+)
-*   **Graphics & Shading:** Metal Shading Language (MSL)
-*   **Data Persistence:** SwiftData
-*   **Hardware Sensors:** CoreMotion (Low-pass filtered gyroscope data)
-*   **Live Extensions:** ActivityKit (Live Activities & Dynamic Island)
+- Open `MuTool.xcodeproj` in Xcode and set your development team.
+- The target builds for `arm64e` and iOS 27.0+.
+- The kernelcache is downloaded on demand from Apple's firmware CDN by the
+  vendored `libgrabkernel2` and cached under the app's Caches directory.
 
-### 🚀 CI/CD Automated Export
-The project's code signing properties are decoupled from the build configuration. Upon pushing to GitHub, `.github/workflows/ios-build.yml` triggers a macOS runner to execute `xcodebuild clean archive` with `CODE_SIGNING_ALLOWED=NO`, successfully exporting the compiled `.ipa` as a workflow artifact.
+## Layout
+
+- `MuTool/MuToolApp.swift`, `ContentView.swift` — SwiftUI interface
+- `MuTool/MuToolRun.m`, `bridging_header.h` — apply pipeline and UI phases
+- `MuTool/remotecall/duo_milestone.{h,m}` — RemoteCall core, animation-speed logic, double-tap lock, and status-bar seconds
+- `MuTool/remotecall/duo_worker_io.{h,m}` — authenticated worker I/O
+- `MuTool/remotecall/offsets_24a94425.h` — exact x1 target layouts
+- `sources/krw`, `sources/kaslr` — Terminus kernel read/write and KASLR recovery
+- `resources/` — ANE HWX templates
+- `third_party/` — libgrabkernel2 and partial (MIT)
+
+## Credits
+
+Based on Terminus by 0xjohnny.
+
+- 0xjohnny for the ANE kernel exploit
+- ecc521 for the freed-page KASLR slide resolver
+- forcequit for the RemoteCall work
+- htrowii for ANE research
+- weezerOSINT and Zword
+- Alfie CG for libgrabkernel2
+- opa334 for XPF and Dopamine
+- wh1te4ever for darksword-kexploit-fun
+- Siguza for libkrw
+
+## License
+
+MuTool is licensed under the GNU General Public License 3.0. See
+[`LICENSE.txt`](LICENSE.txt). Vendored dependencies keep their own licenses in
+`third_party/`.

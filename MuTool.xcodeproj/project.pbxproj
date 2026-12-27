@@ -1,0 +1,445 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 71;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* MuToolRun.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* MuToolRun.m */; };
+		A10000000000000000000002 /* duo_milestone.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* duo_milestone.m */; };
+		A10000000000000000000003 /* duo_worker_io.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* duo_worker_io.m */; };
+		A10000000000000000000004 /* MuToolApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* MuToolApp.swift */; };
+		A10000000000000000000005 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* ContentView.swift */; };
+		A10000000000000000000006 /* krw.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000F /* krw.m */; };
+		A10000000000000000000007 /* hwx_layout.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* hwx_layout.m */; };
+		A10000000000000000000008 /* krw_api.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* krw_api.m */; };
+		A10000000000000000000009 /* libkrw_conformance.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000014 /* libkrw_conformance.m */; };
+		A1000000000000000000000A /* target_profile.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000016 /* target_profile.m */; };
+		A1000000000000000000000B /* transport.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000018 /* transport.m */; };
+		A1000000000000000000000C /* kaslr_slide.c in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000021 /* kaslr_slide.c */; };
+		A1000000000000000000000D /* leak.c in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000024 /* leak.c */; };
+		A1000000000000000000000E /* libgrabkernel2/src/appledb.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000028 /* libgrabkernel2/src/appledb.m */; };
+		A1000000000000000000000F /* libgrabkernel2/src/grabkernel.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000029 /* libgrabkernel2/src/grabkernel.m */; };
+		A10000000000000000000010 /* libgrabkernel2/src/utils.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002A /* libgrabkernel2/src/utils.m */; };
+		A10000000000000000000011 /* partial/src/partial.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002D /* partial/src/partial.m */; };
+		A10000000000000000000012 /* read_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000019 /* read_template.hwx */; };
+		A10000000000000000000013 /* write_max_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001A /* write_max_template.hwx */; };
+		A10000000000000000000014 /* write_exact6_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001B /* write_exact6_template.hwx */; };
+		A10000000000000000000015 /* zero_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001C /* zero_template.hwx */; };
+		A10000000000000000000016 /* read_h12_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001D /* read_h12_template.hwx */; };
+		A10000000000000000000017 /* zero_h12_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001E /* zero_h12_template.hwx */; };
+		A10000000000000000000018 /* zero_h18_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001F /* zero_h18_template.hwx */; };
+		A10000000000000000000019 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* Assets.xcassets */; };
+		A1000000000000000000001A /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002E /* UIKit.framework */; };
+		A1000000000000000000001B /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002F /* IOKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000000000000000000001 /* MuToolRun.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MuToolRun.m; sourceTree = "<group>"; };
+		A20000000000000000000002 /* duo_milestone.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = duo_milestone.h; sourceTree = "<group>"; };
+		A20000000000000000000003 /* duo_milestone.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = duo_milestone.m; sourceTree = "<group>"; };
+		A20000000000000000000004 /* duo_worker_io.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = duo_worker_io.h; sourceTree = "<group>"; };
+		A20000000000000000000005 /* duo_worker_io.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = duo_worker_io.m; sourceTree = "<group>"; };
+		A20000000000000000000006 /* offsets_24a94425.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = offsets_24a94425.h; sourceTree = "<group>"; };
+		A20000000000000000000007 /* bridging_header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bridging_header.h; sourceTree = "<group>"; };
+		A20000000000000000000008 /* MuToolApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuToolApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000009 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A2000000000000000000000A /* info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = info.plist; sourceTree = "<group>"; };
+		A2000000000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A2000000000000000000000C /* MuTool.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MuTool.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000000000000000000000D /* krw.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = krw.h; sourceTree = "<group>"; };
+		A2000000000000000000000E /* krw_internal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = krw_internal.h; sourceTree = "<group>"; };
+		A2000000000000000000000F /* krw.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = krw.m; sourceTree = "<group>"; };
+		A20000000000000000000010 /* hwx_layout.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = hwx_layout.h; sourceTree = "<group>"; };
+		A20000000000000000000011 /* hwx_layout.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = hwx_layout.m; sourceTree = "<group>"; };
+		A20000000000000000000012 /* krw_api.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = krw_api.m; sourceTree = "<group>"; };
+		A20000000000000000000013 /* libkrw_conformance.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = libkrw_conformance.h; sourceTree = "<group>"; };
+		A20000000000000000000014 /* libkrw_conformance.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = libkrw_conformance.m; sourceTree = "<group>"; };
+		A20000000000000000000015 /* target_profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = target_profile.h; sourceTree = "<group>"; };
+		A20000000000000000000016 /* target_profile.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = target_profile.m; sourceTree = "<group>"; };
+		A20000000000000000000017 /* transport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = transport.h; sourceTree = "<group>"; };
+		A20000000000000000000018 /* transport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = transport.m; sourceTree = "<group>"; };
+		A20000000000000000000019 /* read_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = read_template.hwx; sourceTree = "<group>"; };
+		A2000000000000000000001A /* write_max_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = write_max_template.hwx; sourceTree = "<group>"; };
+		A2000000000000000000001B /* write_exact6_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = write_exact6_template.hwx; sourceTree = "<group>"; };
+		A2000000000000000000001C /* zero_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = zero_template.hwx; sourceTree = "<group>"; };
+		A2000000000000000000001D /* read_h12_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = read_h12_template.hwx; sourceTree = "<group>"; };
+		A2000000000000000000001E /* zero_h12_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = zero_h12_template.hwx; sourceTree = "<group>"; };
+		A2000000000000000000001F /* zero_h18_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = zero_h18_template.hwx; sourceTree = "<group>"; };
+		A20000000000000000000020 /* kaslr_slide.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = kaslr_slide.h; sourceTree = "<group>"; };
+		A20000000000000000000021 /* kaslr_slide.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = kaslr_slide.c; sourceTree = "<group>"; };
+		A20000000000000000000022 /* kaslr_log.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = kaslr_log.h; sourceTree = "<group>"; };
+		A20000000000000000000023 /* leak.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = leak.h; sourceTree = "<group>"; };
+		A20000000000000000000024 /* leak.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = leak.c; sourceTree = "<group>"; };
+		A20000000000000000000025 /* libgrabkernel2/include/grabkernel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = libgrabkernel2/include/grabkernel.h; sourceTree = "<group>"; };
+		A20000000000000000000026 /* libgrabkernel2/include/appledb.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = libgrabkernel2/include/appledb.h; sourceTree = "<group>"; };
+		A20000000000000000000027 /* libgrabkernel2/include/utils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = libgrabkernel2/include/utils.h; sourceTree = "<group>"; };
+		A20000000000000000000028 /* libgrabkernel2/src/appledb.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = libgrabkernel2/src/appledb.m; sourceTree = "<group>"; };
+		A20000000000000000000029 /* libgrabkernel2/src/grabkernel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = libgrabkernel2/src/grabkernel.m; sourceTree = "<group>"; };
+		A2000000000000000000002A /* libgrabkernel2/src/utils.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = libgrabkernel2/src/utils.m; sourceTree = "<group>"; };
+		A2000000000000000000002B /* partial/include/partial.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = partial/include/partial.h; sourceTree = "<group>"; };
+		A2000000000000000000002C /* partial/include/partial_private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = partial/include/partial_private.h; sourceTree = "<group>"; };
+		A2000000000000000000002D /* partial/src/partial.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = partial/src/partial.m; sourceTree = "<group>"; };
+		A2000000000000000000002E /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		A2000000000000000000002F /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000001A /* UIKit.framework in Frameworks */,
+				A1000000000000000000001B /* IOKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A40000000000000000000002 /* MuTool */,
+				A40000000000000000000006 /* sources/krw */,
+				A40000000000000000000007 /* sources/kaslr */,
+				A40000000000000000000008 /* third_party */,
+				A40000000000000000000009 /* resources */,
+				A40000000000000000000004 /* Frameworks */,
+				A40000000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000000000000000000002 /* MuTool */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* MuToolRun.m */,
+				A20000000000000000000007 /* bridging_header.h */,
+				A20000000000000000000008 /* MuToolApp.swift */,
+				A20000000000000000000009 /* ContentView.swift */,
+				A40000000000000000000003 /* remotecall */,
+				A2000000000000000000000A /* info.plist */,
+				A2000000000000000000000B /* Assets.xcassets */,
+			);
+			path = MuTool;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000003 /* remotecall */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000002 /* duo_milestone.h */,
+				A20000000000000000000003 /* duo_milestone.m */,
+				A20000000000000000000004 /* duo_worker_io.h */,
+				A20000000000000000000005 /* duo_worker_io.m */,
+				A20000000000000000000006 /* offsets_24a94425.h */,
+			);
+			path = remotecall;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000004 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000002E /* UIKit.framework */,
+				A2000000000000000000002F /* IOKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000000C /* MuTool.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000006 /* sources/krw */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000000D /* krw.h */,
+				A2000000000000000000000E /* krw_internal.h */,
+				A2000000000000000000000F /* krw.m */,
+				A20000000000000000000010 /* hwx_layout.h */,
+				A20000000000000000000011 /* hwx_layout.m */,
+				A20000000000000000000012 /* krw_api.m */,
+				A20000000000000000000013 /* libkrw_conformance.h */,
+				A20000000000000000000014 /* libkrw_conformance.m */,
+				A20000000000000000000015 /* target_profile.h */,
+				A20000000000000000000016 /* target_profile.m */,
+				A20000000000000000000017 /* transport.h */,
+				A20000000000000000000018 /* transport.m */,
+			);
+			path = sources/krw;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000007 /* sources/kaslr */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000020 /* kaslr_slide.h */,
+				A20000000000000000000021 /* kaslr_slide.c */,
+				A20000000000000000000022 /* kaslr_log.h */,
+				A20000000000000000000023 /* leak.h */,
+				A20000000000000000000024 /* leak.c */,
+			);
+			path = sources/kaslr;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000008 /* third_party */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000025 /* libgrabkernel2/include/grabkernel.h */,
+				A20000000000000000000026 /* libgrabkernel2/include/appledb.h */,
+				A20000000000000000000027 /* libgrabkernel2/include/utils.h */,
+				A20000000000000000000028 /* libgrabkernel2/src/appledb.m */,
+				A20000000000000000000029 /* libgrabkernel2/src/grabkernel.m */,
+				A2000000000000000000002A /* libgrabkernel2/src/utils.m */,
+				A2000000000000000000002B /* partial/include/partial.h */,
+				A2000000000000000000002C /* partial/include/partial_private.h */,
+				A2000000000000000000002D /* partial/src/partial.m */,
+			);
+			path = third_party;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000009 /* resources */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000019 /* read_template.hwx */,
+				A2000000000000000000001A /* write_max_template.hwx */,
+				A2000000000000000000001B /* write_exact6_template.hwx */,
+				A2000000000000000000001C /* zero_template.hwx */,
+				A2000000000000000000001D /* read_h12_template.hwx */,
+				A2000000000000000000001E /* zero_h12_template.hwx */,
+				A2000000000000000000001F /* zero_h18_template.hwx */,
+			);
+			path = resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000000000000000000001 /* MuTool */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A60000000000000000000002 /* Build configuration list for PBXNativeTarget "MuTool" */;
+			buildPhases = (
+				A30000000000000000000002 /* Sources */,
+				A30000000000000000000001 /* Frameworks */,
+				A30000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MuTool;
+			productName = MuTool;
+			productReference = A2000000000000000000000C /* MuTool.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A50000000000000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					A50000000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = A60000000000000000000001 /* Build configuration list for PBXProject "MuTool" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A40000000000000000000001;
+			productRefGroup = A40000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000000000000000000001 /* MuTool */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A30000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000012 /* read_template.hwx in Resources */,
+				A10000000000000000000013 /* write_max_template.hwx in Resources */,
+				A10000000000000000000014 /* write_exact6_template.hwx in Resources */,
+				A10000000000000000000015 /* zero_template.hwx in Resources */,
+				A10000000000000000000016 /* read_h12_template.hwx in Resources */,
+				A10000000000000000000017 /* zero_h12_template.hwx in Resources */,
+				A10000000000000000000018 /* zero_h18_template.hwx in Resources */,
+				A10000000000000000000019 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A30000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* MuToolRun.m in Sources */,
+				A10000000000000000000002 /* duo_milestone.m in Sources */,
+				A10000000000000000000003 /* duo_worker_io.m in Sources */,
+				A10000000000000000000006 /* krw.m in Sources */,
+				A10000000000000000000007 /* hwx_layout.m in Sources */,
+				A10000000000000000000008 /* krw_api.m in Sources */,
+				A10000000000000000000009 /* libkrw_conformance.m in Sources */,
+				A1000000000000000000000A /* target_profile.m in Sources */,
+				A1000000000000000000000B /* transport.m in Sources */,
+				A1000000000000000000000C /* kaslr_slide.c in Sources */,
+				A1000000000000000000000D /* leak.c in Sources */,
+				A1000000000000000000000E /* libgrabkernel2/src/appledb.m in Sources */,
+				A1000000000000000000000F /* libgrabkernel2/src/grabkernel.m in Sources */,
+				A10000000000000000000010 /* libgrabkernel2/src/utils.m in Sources */,
+				A10000000000000000000011 /* partial/src/partial.m in Sources */,
+				A10000000000000000000004 /* MuToolApp.swift in Sources */,
+				A10000000000000000000005 /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A70000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		A70000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A70000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64e;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 749958U49P;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/MuTool",
+					"$(SRCROOT)/sources/krw",
+					"$(SRCROOT)/sources/kaslr",
+					"$(SRCROOT)/third_party/libgrabkernel2/include",
+					"$(SRCROOT)/third_party/partial/include",
+				);
+				INFOPLIST_FILE = MuTool/info.plist;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lcompression",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.0xjohnny.Terminusft;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = MuTool/bridging_header.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A70000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64e;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 749958U49P;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/MuTool",
+					"$(SRCROOT)/sources/krw",
+					"$(SRCROOT)/sources/kaslr",
+					"$(SRCROOT)/third_party/libgrabkernel2/include",
+					"$(SRCROOT)/third_party/partial/include",
+				);
+				INFOPLIST_FILE = MuTool/info.plist;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lcompression",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.0xjohnny.Terminusft;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = MuTool/bridging_header.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A60000000000000000000001 /* Build configuration list for PBXProject "MuTool" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000000000000000000001 /* Debug */,
+				A70000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A60000000000000000000002 /* Build configuration list for PBXNativeTarget "MuTool" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000000000000000000003 /* Debug */,
+				A70000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A50000000000000000000002 /* Project object */;
+}
