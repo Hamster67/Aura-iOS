@@ -6,15 +6,19 @@ on:
   push:
     branches: [ main, master ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
-    # 專案部署目標是 iOS 27，需要很新的 Xcode，所以用最新的 macOS runner
+    # 專案部署目標是 iOS 27，需要很新的 Xcode，只能用最新的 macOS runner
     runs-on: macos-latest
 
     env:
       PROJECT: MuTool.xcodeproj
       SCHEME: MuTool
       CONFIG: Release
+      DERIVED_DATA: ${{ github.workspace }}/build/DerivedData
 
     steps:
       - name: Checkout
@@ -28,49 +32,53 @@ jobs:
       - name: Show build environment
         run: |
           xcodebuild -version
-          xcodebuild -list -project "$PROJECT"
+          echo "找到的專案檔："
+          find . -name "*.xcodeproj" -maxdepth 3
+          xcodebuild -list -project "$PROJECT" || true
 
-      - name: Build (archive, unsigned)
+      - name: Build (unsigned)
         run: |
           set -o pipefail
-          xcodebuild \
+          xcodebuild build \
             -project "$PROJECT" \
             -scheme "$SCHEME" \
             -configuration "$CONFIG" \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/MuTool.xcarchive" \
-            clean archive \
+            -derivedDataPath "$DERIVED_DATA" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            AD_HOC_CODE_SIGNING_ALLOWED=YES \
-            | xcpretty || xcodebuild \
-            -project "$PROJECT" \
-            -scheme "$SCHEME" \
-            -configuration "$CONFIG" \
-            -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/MuTool.xcarchive" \
-            clean archive \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            AD_HOC_CODE_SIGNING_ALLOWED=YES
+            CODE_SIGN_IDENTITY=""
 
-      - name: Package into unsigned IPA
+      - name: Package unsigned IPA
         run: |
-          APP_PATH=$(ls -d "$RUNNER_TEMP/MuTool.xcarchive/Products/Applications/"*.app | head -n 1)
+          APP_PATH="$DERIVED_DATA/Build/Products/$CONFIG-iphoneos/$SCHEME.app"
+          if [ ! -d "$APP_PATH" ]; then
+            APP_PATH=$(find "$DERIVED_DATA/Build/Products" -name "*.app" -type d | head -n 1)
+          fi
           echo "App: $APP_PATH"
-          mkdir -p "$RUNNER_TEMP/Payload"
-          cp -R "$APP_PATH" "$RUNNER_TEMP/Payload/"
-          cd "$RUNNER_TEMP"
-          zip -qr MuTool-unsigned.ipa Payload
-          ls -lh MuTool-unsigned.ipa
+          test -d "$APP_PATH"
+          mkdir -p "$GITHUB_WORKSPACE/payload/Payload"
+          cp -R "$APP_PATH" "$GITHUB_WORKSPACE/payload/Payload/"
+          (cd "$GITHUB_WORKSPACE/payload" && zip -qry "$GITHUB_WORKSPACE/MuTool-unsigned.ipa" Payload)
+          ls -lh "$GITHUB_WORKSPACE/MuTool-unsigned.ipa"
 
       - name: Upload IPA artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: MuTool-unsigned-ipa
-          path: ${{ runner.temp }}/MuTool-unsigned.ipa
-          if-no-files-found: error
+          path: "*.ipa"
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: ncipollo/release-action@v1
+        with:
+          artifacts: "*.ipa"
+          tag: "v1.0.${{ github.run_number }}"
+          name: "MuTool Build v1.0.${{ github.run_number }}"
+          body: "自動編譯完成（未簽章 IPA）。需 TrollStore / 自簽安裝。"
+          allowUpdates: true
+          token: ${{ secrets.GITHUB_TOKEN }}
