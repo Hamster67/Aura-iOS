@@ -9,7 +9,7 @@ on:
 jobs:
   build:
     # 專案部署目標是 iOS 27，需要很新的 Xcode，所以用最新的 macOS runner
-    runs-on: macos-15
+    runs-on: macos-latest
 
     env:
       PROJECT: MuTool.xcodeproj
